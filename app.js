@@ -84,6 +84,8 @@ function vueSeances() {
   let h = `<div class="head"><div><h1>Carnet Tractions</h1><p class="mut">Cycle ${D.cycle}${D.programme ? " · " + esc(D.programme.nom) : ""}</p></div></div>`;
   if (!D.programme) h += `<section class="card"><h2>Ajoute ton programme</h2><p>Choisis le fichier du programme. Il reste sur ton téléphone.</p>
     <button class="btn pri wide" data-a="import">Choisir le fichier</button><button class="link" data-a="coller">Coller le contenu à la place</button></section>`;
+  if (!D.programme && !Object.keys(D.logs).length) return h + `<p class="mut">Tes séances et tes abdos s’afficheront ici dès que le programme sera ajouté.</p>`;
+  if (!D.programme) h += `<p class="mut" style="margin-bottom:14px">Sans programme, chaque séance ne montre que les deux exercices d’abdos.</p>`;
   h += `<div class="weeks">` + Array.from({ length:nw }, (_, w) => `<div class="week"><span>Semaine ${w + 1}</span>` +
     [1, 2, 3].map(s => { const k = `${w + 1}-${s}`, e = etat(k); return `<button class="sess ${e}" data-sel="${k}" aria-current="${k === D.sel}" aria-label="Semaine ${w + 1}, séance ${s}${e === "done" ? ", faite" : e ? ", en cours" : ""}">${s}${e ? `<small>${e === "done" ? "✓ " + jour(D.logs[cle(k)].fin) : "en cours"}</small>` : ""}</button>`; }).join("") + `</div>`).join("") + `</div>`;
   const [w, s] = D.sel.split("-");
